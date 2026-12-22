@@ -1,0 +1,1083 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENDE DENE | Ücretsiz Ödül Çarkı</title>
+
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root {
+    --bg:#080912;
+    --purple:#9b5cff;
+    --blue:#26c6ff;
+}
+
+body {
+    background:var(--bg);
+    color:white;
+    font-family:Arial,sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.background {
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    overflow:hidden;
+    background:
+    radial-gradient(ellipse at 15% 20%,#5425a333,transparent 40%),
+    radial-gradient(ellipse at 85% 70%,#007caa33,transparent 40%),
+    #080912;
+}
+
+.glow {
+    position:absolute;
+    width:550px;
+    height:550px;
+    border-radius:50%;
+    filter:blur(110px);
+    opacity:.3;
+    animation:float 12s infinite alternate ease-in-out;
+}
+
+.glow.one {
+    background:#8b36ff;
+    top:-250px;
+    left:-150px;
+}
+
+.glow.two {
+    background:#007bff;
+    right:-200px;
+    bottom:-250px;
+    animation-delay:-5s;
+}
+
+.glow.three {
+    background:#d32cff;
+    left:40%;
+    top:50%;
+    width:300px;
+    height:300px;
+    animation-delay:-8s;
+}
+
+@keyframes float {
+    from {transform:translate(0,0) scale(1);}
+    to {transform:translate(120px,80px) scale(1.3);}
+}
+
+#particles {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+}
+
+/* GATE */
+
+body.gated header,
+body.gated main,
+body.gated footer {
+    display:none;
+}
+
+#telegramGate {
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:#080912ed;
+    backdrop-filter:blur(18px);
+}
+
+body:not(.gated) #telegramGate {
+    display:none;
+}
+
+.gate-card {
+    width:100%;
+    max-width:440px;
+    padding:35px 25px;
+    text-align:center;
+    background:linear-gradient(145deg,#19172b,#10111e);
+    border:1px solid #7650b8;
+    border-radius:20px;
+    box-shadow:0 0 50px #914dff22;
+}
+
+.gate-logo {
+    font-size:32px;
+    font-weight:900;
+    letter-spacing:3px;
+    margin-bottom:25px;
+}
+
+.gate-logo span {
+    color:#a65cff;
+}
+
+.gate-icon {
+    font-size:55px;
+    margin-bottom:20px;
+}
+
+.gate-card h2 {
+    font-size:23px;
+    margin-bottom:12px;
+}
+
+.gate-card p {
+    color:#aaaabd;
+    font-size:13px;
+    line-height:1.7;
+    margin-bottom:25px;
+}
+
+.gate-btn {
+    display:block;
+    width:100%;
+    padding:16px;
+    margin-top:12px;
+    border:none;
+    border-radius:9px;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(100deg,#984dff,#287eff);
+    color:white;
+}
+
+.gate-btn.secondary {
+    background:#24243a;
+    border:1px solid #644b91;
+}
+
+#gateStatus {
+    font-size:12px;
+    margin-top:18px;
+    color:#b9a3ff;
+}
+
+/* HEADER */
+
+header {
+    height:80px;
+    padding:0 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #ffffff12;
+    background:#080912aa;
+    backdrop-filter:blur(15px);
+}
+
+.logo {
+    font-size:27px;
+    font-weight:900;
+    letter-spacing:3px;
+}
+
+.logo span {
+    color:var(--purple);
+}
+
+.logo small {
+    display:block;
+    font-size:9px;
+    letter-spacing:5px;
+    color:#888;
+    margin-top:4px;
+}
+
+.header-right {
+    font-size:11px;
+    color:#aaa;
+    letter-spacing:2px;
+}
+
+.live-dot {
+    display:inline-block;
+    width:7px;
+    height:7px;
+    background:#28e7a0;
+    border-radius:50%;
+    margin-right:7px;
+    box-shadow:0 0 10px #28e7a0;
+}
+
+/* MAIN */
+
+main {
+    max-width:1150px;
+    margin:auto;
+    padding:55px 20px;
+    text-align:center;
+}
+
+.eyebrow {
+    color:var(--blue);
+    letter-spacing:5px;
+    font-size:11px;
+    margin-bottom:18px;
+    font-weight:bold;
+}
+
+h1 {
+    font-size:clamp(35px,6vw,62px);
+    font-weight:900;
+    letter-spacing:-2px;
+}
+
+h1 span {
+    background:linear-gradient(90deg,#a75cff,#28caff);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.subtitle {
+    margin-top:15px;
+    color:#9294a9;
+    font-size:14px;
+    line-height:1.7;
+}
+
+/* TABS */
+
+.section-title {
+    margin-top:55px;
+    margin-bottom:20px;
+    text-align:left;
+    font-size:13px;
+    color:#bbb;
+    letter-spacing:2px;
+}
+
+.tabs {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.tab {
+    position:relative;
+    height:155px;
+    overflow:hidden;
+    border:1px solid #ffffff20;
+    border-radius:14px;
+    cursor:pointer;
+    background-color:#171827;
+    background-size:cover;
+    background-position:center;
+    transition:.3s;
+    text-align:left;
+    color:white;
+}
+
+.tab::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        0deg,#080912 0%,#080912cc 35%,#08091220 100%
+    );
+}
+
+.tab:hover {
+    transform:translateY(-5px);
+    border-color:var(--blue);
+}
+
+.tab.active {
+    border:2px solid var(--purple);
+    box-shadow:0 0 25px #9b5cff55;
+}
+
+.tab.active::before {
+    background:linear-gradient(
+        0deg,#251044 0%,#08091299 50%,#08091222 100%
+    );
+}
+
+.tab-content {
+    position:absolute;
+    bottom:15px;
+    left:15px;
+    right:10px;
+    z-index:2;
+}
+
+.tab-content strong {
+    display:block;
+    font-size:16px;
+    margin-bottom:5px;
+}
+
+.tab-content small {
+    color:#c2c2d2;
+    font-size:11px;
+}
+
+.tab:nth-child(1) {
+    background-image:url("https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600");
+}
+
+.tab:nth-child(2) {
+    background-image:url("https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600");
+}
+
+.tab:nth-child(3) {
+    background-image:url("https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=600");
+}
+
+.tab:nth-child(4) {
+    background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=600");
+}
+
+/* WHEEL */
+
+.wheel-card {
+    margin:40px auto 0;
+    max-width:700px;
+    padding:35px 20px;
+    border:1px solid #ffffff20;
+    border-radius:20px;
+    background:linear-gradient(145deg,#171729dd,#0e101ddd);
+    box-shadow:0 20px 80px #0008;
+    backdrop-filter:blur(15px);
+}
+
+.prize-heading {
+    font-size:13px;
+    color:var(--blue);
+    letter-spacing:3px;
+    margin-bottom:10px;
+}
+
+.prize-name {
+    font-size:26px;
+    font-weight:900;
+    margin-bottom:30px;
+}
+
+.wheel-area {
+    position:relative;
+    width:min(100%,440px);
+    aspect-ratio:1;
+    margin:auto;
+}
+
+.wheel-border {
+    position:absolute;
+    inset:-7px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#b15cff,#26c6ff,#b15cff);
+    box-shadow:0 0 30px #9b5cff55;
+}
+
+.wheel {
+    position:relative;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    overflow:hidden;
+    border:7px solid #111321;
+    transition:transform 5s cubic-bezier(.12,.75,.12,1);
+}
+
+canvas {
+    width:100%;
+    height:100%;
+    display:block;
+}
+
+.pointer {
+    position:absolute;
+    top:-17px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:5;
+    width:0;
+    height:0;
+    border-left:20px solid transparent;
+    border-right:20px solid transparent;
+    border-top:42px solid white;
+    filter:drop-shadow(0 0 10px #26c6ff);
+}
+
+.center {
+    position:absolute;
+    z-index:4;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:68px;
+    height:68px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#a85cff,#26c6ff);
+    border:5px solid white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:900;
+    font-size:12px;
+    box-shadow:0 0 25px #9b5cff99;
+}
+
+.spin-btn {
+    margin-top:38px;
+    width:85%;
+    max-width:330px;
+    padding:19px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(100deg,#9b5cff,#26aaff);
+    color:white;
+    font-size:15px;
+    font-weight:900;
+    letter-spacing:3px;
+    cursor:pointer;
+    box-shadow:0 5px 25px #854bff44;
+    transition:.3s;
+}
+
+.spin-btn:hover {
+    transform:translateY(-3px);
+    box-shadow:0 8px 35px #854bff88;
+}
+
+.spin-btn:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.info {
+    color:#777b91;
+    font-size:12px;
+    margin-top:18px;
+}
+
+.result {
+    display:none;
+    max-width:420px;
+    margin:25px auto 0;
+    padding:25px;
+    background:#171a2c;
+    border:1px solid var(--purple);
+    border-radius:13px;
+    box-shadow:0 0 25px #9b5cff22;
+    animation:appear .4s ease;
+}
+
+.result h2 {
+    color:#bd91ff;
+    margin-bottom:12px;
+}
+
+.result p {
+    color:#bfc1d1;
+    line-height:1.6;
+}
+
+@keyframes appear {
+    from {opacity:0;transform:translateY(15px);}
+    to {opacity:1;transform:translateY(0);}
+}
+
+footer {
+    margin-top:65px;
+    padding:30px 15px;
+    border-top:1px solid #ffffff12;
+    text-align:center;
+    color:#626579;
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+@media(max-width:700px) {
+    header {padding:0 20px;}
+    main {padding:40px 14px;}
+    .tabs {grid-template-columns:repeat(2,1fr);gap:10px;}
+    .tab {height:130px;}
+    .tab-content strong {font-size:14px;}
+    .wheel-card {padding:30px 12px;}
+    .prize-name {font-size:21px;}
+    .center {width:55px;height:55px;font-size:10px;}
+}
+</style>
+</head>
+
+<body class="gated">
+
+<div class="background">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="glow three"></div>
+    <canvas id="particles"></canvas>
+</div>
+
+<!-- TELEGRAM GİRİŞ EKRANI -->
+
+<div id="telegramGate">
+    <div class="gate-card">
+
+        <div class="gate-logo">
+            SENDE<span>DENE</span>
+        </div>
+
+        <div class="gate-icon">🎁</div>
+
+        <h2>Çarklara Erişmek İçin</h2>
+
+        <p>
+            Ücretsiz ödül çarklarına katılmak için
+            Telegram kanalımıza abone ol.
+            Ardından üyeliğini doğrula.
+        </p>
+
+        <a class="gate-btn"
+           href="https://t.me/BNBolympus"
+           target="_blank"
+           rel="noopener noreferrer">
+           TELEGRAM KANALINA KATIL
+        </a>
+
+        <button class="gate-btn secondary"
+                id="verifyTelegram">
+            ABONELİĞİ KONTROL ET
+        </button>
+
+        <div id="gateStatus">
+            Üyeliğin henüz doğrulanmadı.
+        </div>
+
+    </div>
+</div>
+
+<header>
+    <div class="logo">
+        SENDE<span>DENE</span>
+        <small>YOUR LUCK STARTS HERE</small>
+    </div>
+
+    <div class="header-right">
+        <span class="live-dot"></span> ÖDÜL ÇARKLARI
+    </div>
+</header>
+
+<main>
+
+    <div class="eyebrow">ŞANSINI TEST ET</div>
+
+    <h1>Bugün Şans <span>Senden Yana mı?</span></h1>
+
+    <p class="subtitle">
+        Ödülünü seç, çarkı döndür ve şansını keşfet.
+        Belki de aradığın ödül seni bekliyordur.
+    </p>
+
+    <div class="section-title">◆ ÖDÜL KATEGORİLERİ</div>
+
+    <div class="tabs">
+
+        <button class="tab active" data-index="0">
+            <div class="tab-content">
+                <strong>PUBG UC</strong>
+                <small>1.000 UC ÖDÜLÜ</small>
+            </div>
+        </button>
+
+        <button class="tab" data-index="1">
+            <div class="tab-content">
+                <strong>TIKTOK COIN</strong>
+                <small>1.000 COIN ÖDÜLÜ</small>
+            </div>
+        </button>
+
+        <button class="tab" data-index="2">
+            <div class="tab-content">
+                <strong>STEAM</strong>
+                <small>10 USD ÖDÜLÜ</small>
+            </div>
+        </button>
+
+        <button class="tab" data-index="3">
+            <div class="tab-content">
+                <strong>GTA 6 PC</strong>
+                <small>OYUN ÖDÜLÜ</small>
+            </div>
+        </button>
+
+    </div>
+
+    <div class="wheel-card">
+
+        <div class="prize-heading">SEÇİLİ ÖDÜL</div>
+
+        <div class="prize-name" id="prizeTitle">
+            1.000 PUBG UC
+        </div>
+
+        <div class="wheel-area">
+
+            <div class="wheel-border"></div>
+            <div class="pointer"></div>
+
+            <div class="wheel" id="wheel">
+                <canvas id="wheelCanvas"
+                        width="600"
+                        height="600"></canvas>
+            </div>
+
+            <div class="center">SPIN</div>
+
+        </div>
+
+        <button class="spin-btn" id="spinBtn">
+            ÇARKI DÖNDÜR
+        </button>
+
+        <div class="info">
+            Şansını dene ve büyük ödülü yakala!
+        </div>
+
+        <div class="result" id="result">
+            <h2 id="resultTitle"></h2>
+            <p id="resultText"></p>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    SENDE DENE © 2026 | TÜM HAKLARI SAKLIDIR.
+</footer>
+
+<script>
+
+
+/* TELEGRAM DOĞRULAMA */
+
+const verifyButton = document.getElementById("verifyTelegram");
+const gateStatus = document.getElementById("gateStatus");
+
+verifyButton.addEventListener("click", async () => {
+
+    verifyButton.disabled = true;
+    verifyButton.textContent = "BAĞLANTI HAZIRLANIYOR...";
+
+    try {
+        const response = await fetch("/api/create-login");
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Bağlantı oluşturulamadı.");
+        }
+
+        gateStatus.textContent =
+            "Telegram botuna gidip BAŞLAT düğmesine bas.";
+
+        window.open(data.link, "_blank");
+
+        verifyButton.textContent = "ÜYELİĞİMİ KONTROL ET";
+
+        const code = data.code;
+
+        const checkInterval = setInterval(async () => {
+            try {
+                const check = await fetch(
+                    "/api/login-status?code=" + encodeURIComponent(code)
+                );
+
+                const status = await check.json();
+
+                if (status.status === "verified") {
+                    clearInterval(checkInterval);
+
+                    document.body.classList.remove("gated");
+                    gateStatus.textContent = "Üyeliğin doğrulandı!";
+                    verifyButton.disabled = false;
+                    verifyButton.textContent = "DOĞRULANDI";
+                }
+
+                if (status.status === "expired") {
+                    clearInterval(checkInterval);
+                    gateStatus.textContent =
+                        "Kodun süresi doldu. Yeniden deneyebilirsin.";
+                    verifyButton.disabled = false;
+                    verifyButton.textContent = "YENİDEN DENE";
+                }
+
+            } catch (error) {
+                console.error(error);
+            }
+        }, 2000);
+
+    } catch (error) {
+        gateStatus.textContent = error.message;
+        verifyButton.disabled = false;
+        verifyButton.textContent = "YENİDEN DENE";
+    }
+});
+
+
+/* YENİ GÜNLÜK ÇARK SİSTEMİ */
+
+const prizes = [
+    "1.000 PUBG UC",
+    "1.000 TikTok Coin",
+    "10 USD Steam",
+    "GTA 6 PC"
+];
+
+let currentIndex = 0;
+let spinning = false;
+let currentRotation = 0;
+let loginCode = null;
+let dailyUsed = false;
+
+const wheel = document.getElementById("wheel");
+const canvas = document.getElementById("wheelCanvas");
+const ctx = canvas.getContext("2d");
+const spinBtn = document.getElementById("spinBtn");
+const result = document.getElementById("result");
+
+const colors = [
+    "#923fff",
+    "#171a32",
+    "#1764a9",
+    "#171a32",
+    "#8c36d6",
+    "#171a32"
+];
+
+function drawWheel() {
+    const center = 300;
+    const radius = 290;
+    const slice = Math.PI * 2 / 6;
+
+    ctx.clearRect(0, 0, 600, 600);
+
+    for (let i = 0; i < 6; i++) {
+        const start = -Math.PI / 2 + i * slice;
+        const end = start + slice;
+
+        ctx.beginPath();
+        ctx.moveTo(center, center);
+        ctx.arc(center, center, radius, start, end);
+        ctx.closePath();
+
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+
+        ctx.strokeStyle = "#ffffff44";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(center, center);
+        ctx.rotate(start + slice / 2);
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        if (i === 0) {
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 23px Arial";
+            ctx.fillText(prizes[currentIndex], radius - 20, 0, 245);
+        } else {
+            ctx.fillStyle = "#c7c9da";
+            ctx.font = "bold 19px Arial";
+            ctx.fillText("TEKRAR", radius - 20, -12);
+            ctx.fillText("DENEYİNİZ", radius - 20, 13);
+        }
+
+        ctx.restore();
+    }
+}
+
+function showResult(title, message) {
+    result.style.display = "block";
+    document.getElementById("resultTitle").textContent = title;
+    document.getElementById("resultText").textContent = message;
+}
+
+async function updateDailyStatus() {
+    if (!loginCode) return;
+
+    try {
+        const response = await fetch(
+            "/api/daily-status?code=" + encodeURIComponent(loginCode)
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            return;
+        }
+
+        dailyUsed = data.used;
+
+        if (dailyUsed) {
+            spinBtn.disabled = true;
+            spinBtn.textContent = "BUGÜNKÜ HAKKIN KULLANILDI";
+            document.querySelector(".info").textContent =
+                "Yeni hakkın Türkiye saatiyle 00.00'da açılacak.";
+        } else {
+            spinBtn.disabled = false;
+            spinBtn.textContent = "GÜNLÜK ÇARKINI DÖNDÜR";
+            document.querySelector(".info").textContent =
+                "Bugün 1 dönüş hakkın var.";
+        }
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+/* TELEGRAM DOĞRULAMASINI TAKİP ET */
+
+const originalVerify = verifyButton.onclick;
+
+const oldVerifyListener = null;
+
+// Doğrulama başarılı olduğunda giriş kodunu kaydetmek için
+// create-login cevabını takip ediyoruz.
+const originalFetch = window.fetch;
+
+window.fetch = async function(...args) {
+    const response = await originalFetch.apply(this, args);
+
+    if (typeof args[0] === "string" &&
+        args[0].includes("/api/create-login")) {
+
+        const copy = response.clone();
+        const data = await copy.json();
+
+        if (data.code) {
+            loginCode = data.code;
+        }
+    }
+
+    return response;
+};
+
+// Sayfa doğrulandığında kodla günlük hak sorgulanır.
+const gateObserver = new MutationObserver(() => {
+    if (!document.body.classList.contains("gated") && loginCode) {
+        updateDailyStatus();
+    }
+});
+
+gateObserver.observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"]
+});
+
+function selectTab(index) {
+    if (spinning) return;
+
+    currentIndex = index;
+
+    document.querySelectorAll(".tab").forEach((tab, i) => {
+        tab.classList.toggle("active", i === index);
+    });
+
+    document.getElementById("prizeTitle").textContent = prizes[index];
+
+    currentRotation = 0;
+    wheel.style.transition = "none";
+    wheel.style.transform = "rotate(0deg)";
+
+    drawWheel();
+    result.style.display = "none";
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+        selectTab(Number(tab.dataset.index));
+    });
+});
+
+async function spin() {
+    if (spinning || dailyUsed || !loginCode) return;
+
+    spinning = true;
+    spinBtn.disabled = true;
+    spinBtn.textContent = "ŞANSIN DÖNÜYOR...";
+
+    result.style.display = "none";
+
+    try {
+        const response = await fetch("/api/spin", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                code: loginCode,
+                wheel_index: currentIndex
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            if (data.used) {
+                dailyUsed = true;
+                spinBtn.textContent = "BUGÜNKÜ HAKKIN KULLANILDI";
+            } else {
+                spinBtn.disabled = false;
+                spinBtn.textContent = "TEKRAR DENE";
+            }
+
+            showResult("İŞLEM YAPILAMADI", data.error || "Bir hata oluştu.");
+            spinning = false;
+            return;
+        }
+
+        dailyUsed = true;
+
+        const winningIndex = data.result_index;
+        const targetAngle = (330 - winningIndex * 60 + 360) % 360;
+        const currentMod = currentRotation % 360;
+        const adjustment = (targetAngle - currentMod + 360) % 360;
+
+        currentRotation += 360 * 7 + adjustment;
+
+        wheel.style.transition =
+            "transform 5s cubic-bezier(.12,.75,.12,1)";
+
+        wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+        setTimeout(() => {
+            spinning = false;
+
+            spinBtn.disabled = true;
+            spinBtn.textContent = "BUGÜNKÜ HAKKIN KULLANILDI";
+
+            if (data.won) {
+                showResult(
+                    "🎉 TEBRİKLER!",
+                    data.prize + " kazandın! Sonuç Telegram botuna gönderildi."
+                );
+            } else {
+                showResult(
+                    "TEKRAR DENEYİNİZ",
+                    "Bu sefer olmadı. Yeni hakkın yarın 00.00'da açılacak. Sonucun Telegram botuna gönderildi."
+                );
+            }
+
+            document.querySelector(".info").textContent =
+                "Bugünkü hakkını kullandın. Yeni hak Türkiye saatiyle 00.00'da.";
+
+        }, 5100);
+
+    } catch (error) {
+        spinning = false;
+        spinBtn.disabled = false;
+        spinBtn.textContent = "TEKRAR DENE";
+        showResult("BAĞLANTI HATASI", "Sunucuya ulaşılamadı. Tekrar dene.");
+    }
+}
+
+spinBtn.addEventListener("click", spin);
+
+drawWheel();
+
+
+/* PARÇACIK ANİMASYONU */
+
+const particleCanvas =
+    document.getElementById("particles");
+
+const pctx =
+    particleCanvas.getContext("2d");
+
+let particles = [];
+
+function resizeParticles() {
+
+    particleCanvas.width = window.innerWidth;
+    particleCanvas.height = window.innerHeight;
+
+    particles = [];
+
+    for(let i=0;i<65;i++) {
+
+        particles.push({
+            x:Math.random()*particleCanvas.width,
+            y:Math.random()*particleCanvas.height,
+            size:Math.random()*2+.5,
+            speed:Math.random()*.5+.15,
+            alpha:Math.random()*.6+.2
+        });
+
+    }
+}
+
+function animateParticles() {
+
+    pctx.clearRect(
+        0,0,
+        particleCanvas.width,
+        particleCanvas.height
+    );
+
+    particles.forEach(p=>{
+
+        p.y-=p.speed;
+
+        if(p.y<0) {
+            p.y=particleCanvas.height;
+            p.x=Math.random()*particleCanvas.width;
+        }
+
+        pctx.beginPath();
+
+        pctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI*2
+        );
+
+        pctx.fillStyle =
+            `rgba(165,115,255,${p.alpha})`;
+
+        pctx.shadowBlur=12;
+        pctx.shadowColor="#9b5cff";
+
+        pctx.fill();
+
+    });
+
+    requestAnimationFrame(animateParticles);
+}
+
+window.addEventListener("resize",resizeParticles);
+
+resizeParticles();
+animateParticles();
+
+</script>
+
+</body>
+</html>
