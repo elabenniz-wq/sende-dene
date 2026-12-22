@@ -671,6 +671,7 @@ footer {
 </footer>
 
 <script>
+const API_BASE = "https://findarticles-dana-fee-conversation.trycloudflare.com";
 
 
 /* TELEGRAM DOĞRULAMA */
@@ -684,7 +685,7 @@ verifyButton.addEventListener("click", async () => {
     verifyButton.textContent = "BAĞLANTI HAZIRLANIYOR...";
 
     try {
-        const response = await fetch("/api/create-login");
+        const response = await fetch(`${API_BASE}/api/create-login`);
         const data = await response.json();
 
         if (!response.ok) {
@@ -703,7 +704,7 @@ verifyButton.addEventListener("click", async () => {
         const checkInterval = setInterval(async () => {
             try {
                 const check = await fetch(
-                    "/api/login-status?code=" + encodeURIComponent(code)
+                    `${API_BASE}/api/login-status?code=` + encodeURIComponent(code)
                 );
 
                 const status = await check.json();
@@ -823,7 +824,7 @@ async function updateDailyStatus() {
 
     try {
         const response = await fetch(
-            "/api/daily-status?code=" + encodeURIComponent(loginCode)
+            `${API_BASE}/api/daily-status?code=` + encodeURIComponent(loginCode)
         );
 
         const data = await response.json();
@@ -925,7 +926,7 @@ async function spin() {
     result.style.display = "none";
 
     try {
-        const response = await fetch("/api/spin", {
+        const response = await fetch(`${API_BASE}/api/spin`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
